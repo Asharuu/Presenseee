@@ -121,16 +121,12 @@ input.word-input {
     background: #fff;
     padding: 0.75rem;
     border: 1px solid #000;
+    word-spacing: 0.35em;
+    line-height: 1.6;
 }
 
 .word-list::-webkit-scrollbar {
     display: none;
-}
-
-.word-list span {
-    display: inline-block;
-    white-space: nowrap;
-    margin-right: 0;
 }
 
 @media (max-width: 600px) {
