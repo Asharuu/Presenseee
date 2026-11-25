@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Farmasheesh</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">Farma<span>sheesh</span></a>
+</header>
+
+<nav class="nav">
+  <a href="index.html">Beranda</a>
+  <a href="katalog.html">Katalog Produk</a>
+  <a href="arsip-artikel.html">Artikel</a>
+  <a href="keranjang.html">Keranjang</a>
+  <a href="history-transaksi.html">Riwayat Pesanan</a>
+  <a href="login.html" style="float:right">Masuk / Daftar</a>
+</nav>
+
+<div class="layout">
+<p><a href="katalog.html">&larr; Kembali ke katalog</a></p>
+
+<h1>Paracetamol 500mg</h1>
+
+<div class="detail">
+  <div class="img"><img src="img/placeholder.svg" alt="Paracetamol"></div>
+  <div>
+    <p style="font-size:22px; color:#1e7e34"><b>Rp 5.000</b> <span class="muted">/ strip (10 tablet)</span></p>
+    <p><b>Kategori:</b> Obat bebas</p>
+    <p><b>Stok:</b> Tersedia (125 box)</p>
+    <form>
+      <label for="qty">Jumlah</label>
+      <input type="number" id="qty" value="1" min="1" style="width:80px">
+      <div class="mt">
+        <button type="button">+ Tambah ke Keranjang</button>
+        <a class="btn btn-secondary" href="keranjang.html">Beli Langsung</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="box mt">
+  <h2>Deskripsi</h2>
+  <p>Paracetamol 500mg tablet untuk meredakan demam dan sakit kepala. Diminum setelah makan, maksimal 3 kali sehari.</p>
+  <h2>Aturan Pakai</h2>
+  <p>Dewasa: 1 tablet, 3 kali sehari bila perlu.</p>
+  <h2>Perhatian</h2>
+  <p>Jangan dikonsumsi bersama obat lain yang mengandung paracetamol.</p>
+</div>
+</div>
+
+<footer class="footer">
+  &copy; 2026 Farmasheesh. All rights reserved.
+</footer>
+
+<script>
+    var here = location.pathname.split('/').pop();
+  var links = document.querySelectorAll('.nav a');
+  for (var i = 0; i < links.length; i++) {
+    if (links[i].getAttribute('href') === here) links[i].className = 'active';
+  }
+</script>
+
+</body>
+</html>

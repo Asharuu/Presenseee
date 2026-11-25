@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Farmasheesh Admin</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="admin-dashboard.html">Farma<span>sheesh</span></a>
+  <span style="float:right; padding-top:6px">Admin admin@farmasheesh.com</span>
+</header>
+
+<nav class="nav">
+  <a href="admin-dashboard.html">Dashboard</a>
+  <a href="admin-kelola-artikel.html">Kelola Artikel</a>
+  <a href="admin-kelola-produk.html">Kelola Produk</a>
+  <a href="admin-kelola-pengguna.html">Kelola Pengguna</a>
+  <a href="admin-kelola-transaksi.html">Kelola Transaksi</a>
+  <a href="index.html" style="float:right">Lihat Toko</a>
+  <a href="login.html" style="float:right">Keluar</a>
+</nav>
+
+<div class="layout">
+<h1>Dashboard</h1>
+<p class="muted">Ringkasan toko hari ini, 6 November 2026.</p>
+
+<table>
+  <tr>
+    <th>Pesanan baru hari ini</th>
+    <th>Pesanan menunggu bayar</th>
+    <th>Pesanan harus dikirim</th>
+    <th>Pendapatan bulan ini</th>
+  </tr>
+  <tr>
+    <td style="font-size:24px"><b>4</b></td>
+    <td style="font-size:24px"><b>7</b></td>
+    <td style="font-size:24px"><b>3</b></td>
+    <td style="font-size:24px"><b>Rp 2.450.000</b></td>
+  </tr>
+</table>
+
+<h2>Pesanan Terbaru</h2>
+<table>
+  <tr><th>No.</th><th>Pelanggan</th><th>Tanggal</th><th>Total</th><th>Status</th></tr>
+  <tr><td>#FS-0007</td><td>Budi Santoso</td><td>6 Nov 2026</td><td>Rp 45.000</td><td>Menunggu Pembayaran</td></tr>
+  <tr><td>#FS-0006</td><td>Siti Aminah</td><td>6 Nov 2026</td><td>Rp 22.000</td><td>Dikirim</td></tr>
+  <tr><td>#FS-0005</td><td>Andi Wijaya</td><td>5 Nov 2026</td><td>Rp 130.000</td><td>Selesai</td></tr>
+</table>
+
+<p class="mt"><a href="admin-kelola-transaksi.html">Kelola semua transaksi &rarr;</a></p>
+</div>
+
+<footer class="footer">
+  &copy; 2026 Farmasheesh. All rights reserved.
+</footer>
+
+<script>
+    var here = location.pathname.split('/').pop();
+  var links = document.querySelectorAll('.nav a');
+  for (var i = 0; i < links.length; i++) {
+    if (links[i].getAttribute('href') === here) links[i].className = 'active';
+  }
+</script>
+
+</body>
+</html>

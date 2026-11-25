@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farmasheesh Admin</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="admin-dashboard.html">Farma<span>sheesh</span></a>
+</header>
+
+<div class="utility">
+  Admin admin@farmasheesh.com &middot; <a href="index.html">Lihat Toko</a> &middot; <a href="login.html">Keluar</a>
+</div>
+
+<div class="layout">
+<h1>Kelola Produk</h1>
+
+<div class="ok-note">Produk "Paracetamol 500mg" berhasil disimpan.</div>
+
+<h2>Tambah / Ubah Produk</h2>
+<div class="box">
+  <form>
+    <label for="nama">Nama Produk</label>
+    <input type="text" id="nama" value="Paracetamol 500mg">
+    <label for="kat">Kategori</label>
+    <select id="kat">
+      <option selected>Obat bebas</option>
+      <option>Obat bebas terbatas</option>
+      <option>Alat kesehatan</option>
+    </select>
+    <label for="harga">Harga (Rp)</label>
+    <input type="number" id="harga" value="5000">
+    <label for="stok">Stok</label>
+    <input type="number" id="stok" value="125">
+    <label for="desc">Deskripsi</label>
+    <textarea id="desc">Paracetamol 500mg tablet untuk meredakan demam dan sakit kepala.</textarea>
+    <label for="foto">Foto Produk</label>
+    <input type="file" id="foto">
+    <div class="mt"><button type="button">Simpan Produk</button> <button class="btn-secondary" type="button">Bersihkan Form</button></div>
+  </form>
+</div>
+
+<h2>Daftar Produk</h2>
+<p class="muted">42 produk. Halaman 1 dari 7. <a href="admin-kelola-produk.html">Berikutnya &raquo;</a></p>
+<div class="table-wrap">
+<table>
+  <tr><th>No.</th><th>Nama</th><th>Kategori</th><th>Harga</th><th>Stok</th><th>Aksi</th></tr>
+  <tr><td>1</td><td>Paracetamol 500mg</td><td>Obat bebas</td><td>Rp 5.000</td><td>125</td>
+    <td class="actions"><a href="admin-kelola-produk.html">Ubah</a> <button class="btn-danger" type="button">Hapus</button></td></tr>
+  <tr><td>2</td><td>Antasida DOEN</td><td>Obat bebas</td><td>Rp 8.500</td><td>80</td>
+    <td class="actions"><a href="admin-kelola-produk.html">Ubah</a> <button class="btn-danger" type="button">Hapus</button></td></tr>
+  <tr><td>3</td><td>Betadine 15ml</td><td>Obat bebas</td><td>Rp 12.000</td><td>44</td>
+    <td class="actions"><a href="admin-kelola-produk.html">Ubah</a> <button class="btn-danger" type="button">Hapus</button></td></tr>
+  <tr><td>4</td><td>Termometer Digital</td><td>Alat kesehatan</td><td>Rp 45.000</td><td>12</td>
+    <td class="actions"><a href="admin-kelola-produk.html">Ubah</a> <button class="btn-danger" type="button">Hapus</button></td></tr>
+</table>
+</div></div>
+
+<footer class="footer">
+  &copy; 2026 Farmasheesh Admin. All rights reserved.
+</footer>
+
+<nav class="tabbar">
+  <a href="admin-dashboard.html">Dashboard</a>
+  <a href="admin-kelola-artikel.html">Artikel</a>
+  <a href="admin-kelola-produk.html">Produk</a>
+  <a href="admin-kelola-pengguna.html">Pengguna</a>
+  <a href="admin-kelola-transaksi.html">Transaksi</a>
+</nav>
+
+<script>
+    var here = location.pathname.split('/').pop();
+  var tabs = document.querySelectorAll('.tabbar a');
+  for (var i = 0; i < tabs.length; i++) {
+    if (tabs[i].getAttribute('href') === here) tabs[i].className = 'active';
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farmasheesh</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">Farma<span>sheesh</span></a>
+</header>
+
+<div class="utility">
+  <a href="login.html">Masuk / Daftar</a>
+</div>
+
+<div class="layout">
+<h1>Katalog Produk</h1>
+
+<form>
+  <input type="text" placeholder="Cari nama obat...">
+  <select>
+    <option>Semua kategori</option>
+    <option>Obat bebas</option>
+    <option>Obat bebas terbatas</option>
+    <option>Alat kesehatan</option>
+  </select>
+  <button type="button">Cari</button>
+</form>
+
+<p class="muted">Menampilkan 4 dari 42 produk</p>
+
+<div class="cards">
+  <div class="card">
+    <img src="img/placeholder.svg" alt="Paracetamol">
+    <div class="title">Paracetamol 500mg</div>
+    <div class="muted">Obat bebas</div>
+    <div class="price">Rp 5.000</div>
+    <a href="detail-produk.html">Detail &rarr;</a>
+  </div>
+  <div class="card">
+    <img src="img/placeholder.svg" alt="Antasida">
+    <div class="title">Antasida DOEN</div>
+    <div class="muted">Obat bebas</div>
+    <div class="price">Rp 8.500</div>
+    <a href="detail-produk.html">Detail &rarr;</a>
+  </div>
+  <div class="card">
+    <img src="img/placeholder.svg" alt="Vitamin C">
+    <div class="title">Vitamin C 1000mg</div>
+    <div class="muted">Obat bebas</div>
+    <div class="price">Rp 25.000</div>
+    <a href="detail-produk.html">Detail &rarr;</a>
+  </div>
+  <div class="card">
+    <img src="img/placeholder.svg" alt="Masker">
+    <div class="title">Masker Sensi 3s</div>
+    <div class="muted">Alat kesehatan</div>
+    <div class="price">Rp 10.000</div>
+    <a href="detail-produk.html">Detail &rarr;</a>
+  </div>
+</div>
+
+<div class="mt">
+  <a href="katalog.html">&laquo; Sebelumnya</a> &nbsp; Halaman 1 dari 10 &nbsp;
+  <a href="katalog.html">Berikutnya &raquo;</a>
+</div>
+</div>
+
+<footer class="footer">
+  &copy; 2026 Farmasheesh. All rights reserved.
+</footer>
+
+<nav class="tabbar">
+  <a href="index.html">Beranda</a>
+  <a href="katalog.html">Katalog</a>
+  <a href="arsip-artikel.html">Artikel</a>
+  <a href="keranjang.html">Keranjang</a>
+  <a href="history-transaksi.html">Pesanan</a>
+</nav>
+
+<script>
+    var here = location.pathname.split('/').pop();
+  var tabs = document.querySelectorAll('.tabbar a');
+  for (var i = 0; i < tabs.length; i++) {
+    if (tabs[i].getAttribute('href') === here) tabs[i].className = 'active';
+  }
+</script>
+
+</body>
+</html>

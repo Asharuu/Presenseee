@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Farmasheesh</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">Farma<span>sheesh</span></a>
+</header>
+
+<nav class="nav">
+  <a href="index.html">Beranda</a>
+  <a href="katalog.html">Katalog Produk</a>
+  <a href="arsip-artikel.html">Artikel</a>
+  <a href="keranjang.html">Keranjang</a>
+  <a href="history-transaksi.html">Riwayat Pesanan</a>
+  <a href="login.html" style="float:right">Masuk / Daftar</a>
+</nav>
+
+<div class="layout">
+<h1>Artikel Kesehatan</h1>
+<p class="muted">Total 6 artikel</p>
+
+<form>
+  <input type="text" placeholder="Cari judul artikel..." style="max-width:300px">
+  <button type="button">Cari</button>
+</form>
+
+<div class="cards mt">
+  <div class="card">
+    <div class="title">Cara Menyimpan Obat yang Benar</div>
+    <p class="muted">12 Oktober 2026 &middot; 3 menit baca</p>
+    <a href="detail-artikel.html">Baca &rarr;</a>
+  </div>
+  <div class="card">
+    <div class="title">Bedanya Obat Bebas dan Bebas Terbatas</div>
+    <p class="muted">5 Oktober 2026 &middot; 4 menit baca</p>
+    <a href="detail-artikel.html">Baca &rarr;</a>
+  </div>
+  <div class="card">
+    <div class="title">Tips Mengobati Flu di Rumah</div>
+    <p class="muted">28 September 2026 &middot; 2 menit baca</p>
+    <a href="detail-artikel.html">Baca &rarr;</a>
+  </div>
+  <div class="card">
+    <div class="title">Kapan Harus ke Dokter Saat Demam?</div>
+    <p class="muted">20 September 2026 &middot; 5 menit baca</p>
+    <a href="detail-artikel.html">Baca &rarr;</a>
+  </div>
+</div>
+
+</div>
+
+<footer class="footer">
+  &copy; 2026 Farmasheesh. All rights reserved.
+</footer>
+
+<script>
+    var here = location.pathname.split('/').pop();
+  var links = document.querySelectorAll('.nav a');
+  for (var i = 0; i < links.length; i++) {
+    if (links[i].getAttribute('href') === here) links[i].className = 'active';
+  }
+</script>
+
+</body>
+</html>

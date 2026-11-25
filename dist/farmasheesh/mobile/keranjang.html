@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farmasheesh</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">Farma<span>sheesh</span></a>
+</header>
+
+<div class="utility">
+  <a href="login.html">Masuk / Daftar</a>
+</div>
+
+<div class="layout">
+<h1>Keranjang</h1>
+
+<div class="ok-note">Paracetamol 500mg ditambahkan ke keranjang.</div>
+
+<div class="table-wrap">
+<table>
+  <tr>
+    <th>Produk</th>
+    <th>Harga</th>
+    <th>Jumlah</th>
+    <th>Subtotal</th>
+    <th></th>
+  </tr>
+  <tr>
+    <td><a href="detail-produk.html">Paracetamol 500mg</a></td>
+    <td>Rp 5.000</td>
+    <td>
+      <input type="number" value="2" min="1" style="width:70px; max-width:70px">
+    </td>
+    <td>Rp 10.000</td>
+    <td><button class="btn-danger" type="button">Hapus</button></td>
+  </tr>
+  <tr>
+    <td><a href="detail-produk.html">Vitamin C 1000mg</a></td>
+    <td>Rp 25.000</td>
+    <td>
+      <input type="number" value="1" min="1" style="width:70px; max-width:70px">
+    </td>
+    <td>Rp 25.000</td>
+    <td><button class="btn-danger" type="button">Hapus</button></td>
+  </tr>
+  <tr class="total-row">
+    <td colspan="3" class="right">Total</td>
+    <td>Rp 35.000</td>
+    <td></td>
+  </tr>
+</table>
+</div>
+
+<div class="mt">
+  <a class="btn btn-secondary" href="katalog.html">&laquo; Lanjut Belanja</a>
+  <a class="btn" href="pembayaran.html">Lanjut ke Pembayaran &rarr;</a>
+</div></div>
+
+<footer class="footer">
+  &copy; 2026 Farmasheesh. All rights reserved.
+</footer>
+
+<nav class="tabbar">
+  <a href="index.html">Beranda</a>
+  <a href="katalog.html">Katalog</a>
+  <a href="arsip-artikel.html">Artikel</a>
+  <a href="keranjang.html">Keranjang</a>
+  <a href="history-transaksi.html">Pesanan</a>
+</nav>
+
+<script>
+    var here = location.pathname.split('/').pop();
+  var tabs = document.querySelectorAll('.tabbar a');
+  for (var i = 0; i < tabs.length; i++) {
+    if (tabs[i].getAttribute('href') === here) tabs[i].className = 'active';
+  }
+</script>
+
+</body>
+</html>

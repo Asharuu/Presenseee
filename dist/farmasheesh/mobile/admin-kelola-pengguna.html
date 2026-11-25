@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farmasheesh Admin</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="admin-dashboard.html">Farma<span>sheesh</span></a>
+</header>
+
+<div class="utility">
+  Admin admin@farmasheesh.com &middot; <a href="index.html">Lihat Toko</a> &middot; <a href="login.html">Keluar</a>
+</div>
+
+<div class="layout">
+<h1>Kelola Pengguna</h1>
+
+<div class="ok-note">Akun "Siti Aminah" berhasil disimpan.</div>
+
+<h2>Tambah / Ubah Pengguna</h2>
+<div class="box">
+  <form>
+    <label for="nama">Nama Lengkap</label>
+    <input type="text" id="nama" value="Siti Aminah">
+    <label for="email">Email</label>
+    <input type="email" id="email" value="siti@mail.com">
+    <label for="pass">Password</label>
+    <input type="password" id="pass" value="123456">
+    <label for="role">Peran</label>
+    <select id="role">
+      <option selected>Pelanggan</option>
+      <option>Admin</option>
+    </select>
+    <div class="mt"><button type="button">Simpan Pengguna</button> <button class="btn-secondary" type="button">Bersihkan Form</button></div>
+  </form>
+</div>
+
+<h2>Daftar Pengguna</h2>
+<div class="table-wrap">
+<table>
+  <tr><th>No.</th><th>Nama</th><th>Email</th><th>Peran</th><th>Aksi</th></tr>
+  <tr><td>1</td><td>Admin Farmasheesh</td><td>admin@farmasheesh.com</td><td><span class="pill-admin">Admin</span></td>
+    <td class="actions"><a href="admin-kelola-pengguna.html">Ubah</a></td></tr>
+  <tr><td>2</td><td>Budi Santoso</td><td>budi@mail.com</td><td>Pelanggan</td>
+    <td class="actions"><a href="admin-kelola-pengguna.html">Ubah</a> <button class="btn-danger" type="button">Hapus</button></td></tr>
+  <tr><td>3</td><td>Siti Aminah</td><td>siti@mail.com</td><td>Pelanggan</td>
+    <td class="actions"><a href="admin-kelola-pengguna.html">Ubah</a> <button class="btn-danger" type="button">Hapus</button></td></tr>
+  <tr><td>4</td><td>Andi Wijaya</td><td>andi@mail.com</td><td>Pelanggan</td>
+    <td class="actions"><a href="admin-kelola-pengguna.html">Ubah</a> <button class="btn-danger" type="button">Hapus</button></td></tr>
+</table>
+</div>
+
+<p class="muted">Akun admin tidak bisa dihapus dari halaman ini.</p></div>
+
+<footer class="footer">
+  &copy; 2026 Farmasheesh Admin. All rights reserved.
+</footer>
+
+<nav class="tabbar">
+  <a href="admin-dashboard.html">Dashboard</a>
+  <a href="admin-kelola-artikel.html">Artikel</a>
+  <a href="admin-kelola-produk.html">Produk</a>
+  <a href="admin-kelola-pengguna.html">Pengguna</a>
+  <a href="admin-kelola-transaksi.html">Transaksi</a>
+</nav>
+
+<script>
+    var here = location.pathname.split('/').pop();
+  var tabs = document.querySelectorAll('.tabbar a');
+  for (var i = 0; i < tabs.length; i++) {
+    if (tabs[i].getAttribute('href') === here) tabs[i].className = 'active';
+  }
+</script>
+
+</body>
+</html>

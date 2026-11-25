@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farmasheesh</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">Farma<span>sheesh</span></a>
+</header>
+
+<div class="utility">
+  <a href="login.html">Masuk / Daftar</a>
+</div>
+
+<div class="layout">
+<h1>Artikel Kesehatan</h1>
+<p class="muted">Total 6 artikel</p>
+
+<form>
+  <input type="text" placeholder="Cari judul artikel..." style="max-width:300px">
+  <button type="button">Cari</button>
+</form>
+
+<div class="cards mt">
+  <div class="card">
+    <div class="title">Cara Menyimpan Obat yang Benar</div>
+    <p class="muted">12 Oktober 2026 &middot; 3 menit baca</p>
+    <a href="detail-artikel.html">Baca &rarr;</a>
+  </div>
+  <div class="card">
+    <div class="title">Bedanya Obat Bebas dan Bebas Terbatas</div>
+    <p class="muted">5 Oktober 2026 &middot; 4 menit baca</p>
+    <a href="detail-artikel.html">Baca &rarr;</a>
+  </div>
+  <div class="card">
+    <div class="title">Tips Mengobati Flu di Rumah</div>
+    <p class="muted">28 September 2026 &middot; 2 menit baca</p>
+    <a href="detail-artikel.html">Baca &rarr;</a>
+  </div>
+  <div class="card">
+    <div class="title">Kapan Harus ke Dokter Saat Demam?</div>
+    <p class="muted">20 September 2026 &middot; 5 menit baca</p>
+    <a href="detail-artikel.html">Baca &rarr;</a>
+  </div>
+</div></div>
+
+<footer class="footer">
+  &copy; 2026 Farmasheesh. All rights reserved.
+</footer>
+
+<nav class="tabbar">
+  <a href="index.html">Beranda</a>
+  <a href="katalog.html">Katalog</a>
+  <a href="arsip-artikel.html">Artikel</a>
+  <a href="keranjang.html">Keranjang</a>
+  <a href="history-transaksi.html">Pesanan</a>
+</nav>
+
+<script>
+    var here = location.pathname.split('/').pop();
+  var tabs = document.querySelectorAll('.tabbar a');
+  for (var i = 0; i < tabs.length; i++) {
+    if (tabs[i].getAttribute('href') === here) tabs[i].className = 'active';
+  }
+</script>
+
+</body>
+</html>

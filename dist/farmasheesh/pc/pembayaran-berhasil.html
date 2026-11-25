@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Farmasheesh</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">Farma<span>sheesh</span></a>
+</header>
+
+<nav class="nav">
+  <a href="index.html">Beranda</a>
+  <a href="katalog.html">Katalog Produk</a>
+  <a href="arsip-artikel.html">Artikel</a>
+  <a href="keranjang.html">Keranjang</a>
+  <a href="history-transaksi.html">Riwayat Pesanan</a>
+  <a href="login.html" style="float:right">Masuk / Daftar</a>
+</nav>
+
+<div class="layout">
+<h1>Pembayaran Berhasil</h1>
+
+<div class="ok-note">Pembayaran Anda telah kami terima.</div>
+
+<div class="box">
+  <h2>Pesanan #FS-0007</h2>
+  <p><b>Status:</b> Dibayar, sedang diproses</p>
+  <p><b>Metode:</b> Transfer Bank (BCA)</p>
+  <p><b>Total:</b> Rp 45.000</p>
+  <table>
+    <tr><th>Produk</th><th>Jumlah</th><th class="right">Subtotal</th></tr>
+    <tr><td>Paracetamol 500mg</td><td>2</td><td class="right">Rp 10.000</td></tr>
+    <tr><td>Vitamin C 1000mg</td><td>1</td><td class="right">Rp 25.000</td></tr>
+    <tr><td>Ongkos kirim</td><td></td><td class="right">Rp 10.000</td></tr>
+    <tr class="total-row"><td colspan="2">Total</td><td class="right">Rp 45.000</td></tr>
+  </table>
+  <p class="muted mt">Pesanan akan dikirim ke Jl. Melati No. 12, Yogyakarta. Estimasi tiba 2-3 hari.</p>
+</div>
+
+<div class="actions">
+  <a class="btn" href="history-transaksi.html">Lihat Riwayat Pesanan</a>
+  <a class="btn btn-secondary" href="index.html">Kembali ke Beranda</a>
+</div>
+</div>
+
+<footer class="footer">
+  &copy; 2026 Farmasheesh. All rights reserved.
+</footer>
+
+<script>
+    var here = location.pathname.split('/').pop();
+  var links = document.querySelectorAll('.nav a');
+  for (var i = 0; i < links.length; i++) {
+    if (links[i].getAttribute('href') === here) links[i].className = 'active';
+  }
+</script>
+
+</body>
+</html>

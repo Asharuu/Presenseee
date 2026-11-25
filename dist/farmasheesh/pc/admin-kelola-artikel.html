@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Farmasheesh Admin</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="admin-dashboard.html">Farma<span>sheesh</span></a>
+  <span style="float:right; padding-top:6px">Admin admin@farmasheesh.com</span>
+</header>
+
+<nav class="nav">
+  <a href="admin-dashboard.html">Dashboard</a>
+  <a href="admin-kelola-artikel.html">Kelola Artikel</a>
+  <a href="admin-kelola-produk.html">Kelola Produk</a>
+  <a href="admin-kelola-pengguna.html">Kelola Pengguna</a>
+  <a href="admin-kelola-transaksi.html">Kelola Transaksi</a>
+  <a href="index.html" style="float:right">Lihat Toko</a>
+  <a href="login.html" style="float:right">Keluar</a>
+</nav>
+
+<div class="layout">
+<h1>Kelola Artikel</h1>
+
+<div class="ok-note">Artikel "Tips Mengobati Flu di Rumah" berhasil disimpan.</div>
+
+<h2>Tambah / Ubah Artikel</h2>
+<div class="box">
+  <form>
+    <label for="judul">Judul</label>
+    <input type="text" id="judul" value="Tips Mengobati Flu di Rumah">
+    <label for="isi">Isi Artikel</label>
+    <textarea id="isi" rows="6">Flu biasanya sembuh sendiri dalam 3-7 hari...</textarea>
+    <div class="mt"><button type="button">Simpan Artikel</button> <button class="btn-secondary" type="button">Bersihkan Form</button></div>
+  </form>
+</div>
+
+<h2>Daftar Artikel</h2>
+<table>
+  <tr><th>No.</th><th>Judul</th><th>Tanggal</th><th>Aksi</th></tr>
+  <tr><td>1</td><td>Cara Menyimpan Obat yang Benar</td><td>12 Okt 2026</td>
+    <td class="actions"><a href="admin-kelola-artikel.html">Ubah</a> <button class="btn-danger" type="button">Hapus</button> <a href="detail-artikel.html">Lihat</a></td></tr>
+  <tr><td>2</td><td>Bedanya Obat Bebas dan Bebas Terbatas</td><td>5 Okt 2026</td>
+    <td class="actions"><a href="admin-kelola-artikel.html">Ubah</a> <button class="btn-danger" type="button">Hapus</button> <a href="detail-artikel.html">Lihat</a></td></tr>
+  <tr><td>3</td><td>Tips Mengobati Flu di Rumah</td><td>28 Sep 2026</td>
+    <td class="actions"><a href="admin-kelola-artikel.html">Ubah</a> <button class="btn-danger" type="button">Hapus</button> <a href="detail-artikel.html">Lihat</a></td></tr>
+</table>
+</div>
+
+<footer class="footer">
+  &copy; 2026 Farmasheesh. All rights reserved.
+</footer>
+
+<script>
+    var here = location.pathname.split('/').pop();
+  var links = document.querySelectorAll('.nav a');
+  for (var i = 0; i < links.length; i++) {
+    if (links[i].getAttribute('href') === here) links[i].className = 'active';
+  }
+</script>
+
+</body>
+</html>
