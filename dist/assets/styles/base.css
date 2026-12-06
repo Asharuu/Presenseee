@@ -16,12 +16,14 @@
 
 html {
   background-color: #ffffff;
+  color: #000000;
 }
 
 body {
   font-family: "LeroyLetteringLight", serif;
   margin: 0;
   background-color: #ffffff;
+  color: #000000;
 }
 
 h1,
@@ -45,13 +47,44 @@ h2 {
 
 a {
   color: inherit;
+}
+
+a[href],
+button:not(:disabled),
+summary,
+select,
+label[for],
+[role="button"],
+[role="tab"],
+[role="option"] {
   cursor: pointer;
+}
+
+button:disabled,
+input:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 2px solid #000000;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 .page {
   display: flex;
   flex-direction: column;
-  gap: 3rem;
+  gap: 2rem;
   padding: 1rem 6vw;
 }
 
@@ -64,16 +97,27 @@ a {
 
 .notify {
   padding: 0.9375rem;
-  border: 1px solid #000;
+  border: 1px solid #000000;
   font-size: 0.9375rem;
+  line-height: 1.45;
+  text-align: left;
+  word-break: break-word;
 }
 
 .notify-ok {
-  background: #fff;
-  color: #000;
+  background: #ffffff;
+  color: #000000;
+  border-style: solid;
+}
+
+.notify-loading {
+  background: #ffffff;
+  color: #000000;
+  border-style: dashed;
 }
 
 .notify-error {
-  background: #000;
-  color: #fff;
+  background: #000000;
+  color: #ffffff;
+  border-style: solid;
 }

@@ -1,76 +1,139 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <title>cmFpbg==</title>
-        <meta property="og:title" content="Rain Ellis">
-    
-        <meta name="description" content="F-Tier Engineer">
-        <meta property="og:description" content="F-Tier Engineer">
-    
-        <meta property="og:type" content="website">
-        <meta property="og:url" content="https://yvl.my.id">
+        <title>Presensi KampusKita UNAIR</title>
+        <meta property="og:title" content="Presensi KampusKita UNAIR">
 
+        <meta name="description" content="Alternatif frontend untuk mengambil ID_MHS dan melakukan presensi QR KampusKita Universitas Airlangga.">
+        <meta property="og:description" content="Alternatif frontend untuk mengambil ID_MHS dan melakukan presensi QR KampusKita Universitas Airlangga.">
+
+        <meta property="og:type" content="website">
         <meta name="theme-color" content="#FFFFFF">
         <link rel="icon" type="image/x-icon" href="/assets/img/icons/favicon.ico">
-        <meta property="og:image" content="/assets/img/page/bugs-54x80.webp">
 
         <link rel="stylesheet" href="/assets/styles/base.css">
-        <link rel="stylesheet" href="/assets/styles/index.css">
-        <script src="/assets/js/index.js"></script>
+        <link rel="stylesheet" href="/assets/styles/presensi.css">
+        <script type="module" src="/assets/js/presensi.js"></script>
     </head>
 
     <body>
         <div class="page">
-            <div class="section">
-                <h1>About me, Rain Ellis.</h1>
+            <header class="section hero-header">
+                <noscript>
+                    <div class="notify notify-error">
+                        Gagal: JavaScript diperlukan untuk menjalankan aplikasi presensi ini.
+                    </div>
+                </noscript>
 
-                <p>F-Tier Engineer. BSc student at Airlangga University.</p>
-                <p>Email: <a href="mailto:yuvlian@naver.com">yuvlian@naver.com</a></p>
-                <p>GitHub: <a href="https://github.com/yuvlian">https://github.com/yuvlian</a></p>
-                <p>Information technology is just an escapism to me.</p>
-                <p>I yearn to emerge from my cocoon into a beautiful butterfly.</p>
-            </div>
+                <h1>Presensi.</h1>
+                <p class="subtitle">Alternatif presensi QR KampusKita Universitas Airlangga.</p>
+                <img class="apollo" src="/assets/img/page/apolloaurora-240x253.webp" alt="" width="240" height="253" fetchpriority="high">
+            </header>
 
-            <div class="section">
-                <h2>Experiences and all that boring stuff.</h2>
+            <nav class="section" aria-label="Menu prosedur presensi">
+                <div class="menu-tabs" role="tablist" aria-label="Pilih prosedur">
+                    <button type="button" role="tab" id="tab-login" aria-controls="panel-login" aria-selected="true" tabindex="0">1. Menu Login</button>
+                    <button type="button" role="tab" id="tab-scan" aria-controls="panel-scan" aria-selected="false" tabindex="-1">2. Menu Scan</button>
+                </div>
+            </nav>
 
-                <p>I've been programming with Rust since March 2024, mostly doing back-end development and reverse engineering.</p>
-                <p>For the back-end stack, anything Actix group and sqlx. I also really like Protobufs and making Discord bots.</p>
-                <p>I've also been programming with Python for things I already do in Rust, except for making game cards with Pillow.</p>
-                <p>I've also messed around with Odin to make cheats for video games. But despite all this, my favorite programming language is OCaml.</p>
-                <p>For the reverse engineering itself, a tool I always use is IDA and the things I reverse are usually gacha games. I either make private servers or cheats for them.</p>
-                <p>Here are the games I've fiddled with: Genshin Impact, Honkai: Star Rail, Honkai Impact 3rd, Zenless Zone Zero, Wuthering Waves, Limbus Company, Reverse: 1999, Arknights: Endfield, Cat Fantasy, Punishing: Gray Raven, Heaven Burns Red, and Hololive Dreams.</p>
-                <p>For actual work experiences, I've been paid to tutor some friends, pentest an anticheat, and game account piloting. I'm an expert at sitting down for hours doing menial stuff.</p>
-                <p>Certificates... I've only got an english one from my uni. I scored 617 in their ELPT.</p>
-                <p>I also used to be HSK 1 in 汉语. 我知道这是最低级别。</p>
-            </div>
+            <main id="main-content" class="section">
+                <section id="panel-login" role="tabpanel" aria-labelledby="tab-login">
+                    <h2>Ambil ID_MHS</h2>
+                    <p class="panel-desc">Masuk menggunakan akun KampusKita (Cybercampus) untuk mengambil ID_MHS Anda tanpa perlu scan QR. ID_MHS berbeda dari NIM dan disimpan di browser ini.</p>
 
-            <div class="section">
-                <h2>Projects I've made?</h2>
+                    <form id="login-form" novalidate>
+                        <div class="field-group">
+                            <label for="username">Email KampusKita</label>
+                            <input id="username" name="email" type="text" autocomplete="username" placeholder="nama@mahasiswa.unair.ac.id" required>
+                        </div>
 
-                <p>I don't have anything interesting to show and I'd rather showcase the shitty arts I made.</p>
-                <p>Well, if you are dying to know, my most notable things were simply contributions to <a href="https://neonteam.dev">NeonTeam</a> and <a href="https://lethelc.site">Lethe.</a></p>    
-                <p>You can browse my GitHub but I barely publish the things I do or make.</p>
-                <p>Feel free to consider my experiences a sham. I don't really like this career anyways. It was never something I had agency over. In another life I'd be teaching kids chemistry and I'd be much happier.</p>
-            </div>
+                        <div class="field-group">
+                            <label for="password">Password</label>
+                            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Masukkan password KampusKita" required>
+                        </div>
 
-            <div class="section">
-                <img class="bugs" src="/assets/img/page/bugs-479x715.webp" alt="bugs">
-            </div>
+                        <button type="submit" id="login-submit-btn" class="btn-primary">Masuk dan Ambil ID_MHS</button>
+                    </form>
 
-            <div class="section">
-                <h2>Oh wow, you scrolled down.</h2>
-                <p>I have some stuff in this site.</p>
-                <p><a href="/presensi">Presensi</a>: Alternative frontend for Airlangga University's presence system.</p>
-                <p><a href="/leword">Leword</a>: Wordle valid word browser.</p>
-                <p><a href="/hsr-gallery">HSR Gallery</a>: Fanarts made by the people for my cancelled project.</p>
-            </div>
+                    <div id="session-empty" class="status-card status-card-empty">
+                        <p class="field-hint">Belum ada ID_MHS tersimpan di browser ini. Masuk di atas untuk mengambil ID_MHS otomatis.</p>
+                    </div>
 
-            <br><br>
+                    <div id="session-active" class="status-card" hidden>
+                        <p class="status-label">ID_MHS Tersimpan</p>
+                        <p id="saved-id-value" class="id-badge-value"></p>
+                        <p id="saved-mhs-meta" class="field-hint" hidden></p>
+                        <div class="action-row">
+                            <button type="button" id="copy-id-btn" class="btn-secondary">Salin ID_MHS</button>
+                            <button type="button" id="go-scan-btn" class="btn-primary">Buka Menu Scan</button>
+                            <button type="button" id="logout-btn" class="btn-secondary">Hapus / Logout</button>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="panel-scan" role="tabpanel" aria-labelledby="tab-scan" hidden>
+                    <h2>Scan QR Presensi</h2>
+                    <p class="panel-desc">Gunakan ID_MHS untuk melakukan presensi kelas melalui kamera atau gambar kode QR.</p>
+
+                    <div class="field-group">
+                        <label for="id_mhs">ID_MHS (Bukan NIM)</label>
+                        <input id="id_mhs" name="id_mhs" type="text" inputmode="numeric" autocomplete="off" placeholder="Contoh: 654321">
+
+                        <div id="scan-unsaved-bar" class="id-status-bar status-card-empty">
+                            <p class="field-hint">Belum tahu ID_MHS Anda? Jangan mengisi NIM di kolom ini.</p>
+                            <div class="action-row">
+                                <button type="button" id="save-manual-id-btn" class="btn-secondary">Simpan ID_MHS Manual</button>
+                                <button type="button" id="go-login-btn" class="btn-secondary">Ambil di Menu Login</button>
+                            </div>
+                        </div>
+
+                        <div id="scan-saved-bar" class="id-status-bar" hidden>
+                            <p id="scan-saved-text" class="field-hint"></p>
+                            <div class="action-row">
+                                <button type="button" id="scan-copy-id-btn" class="btn-secondary">Salin ID_MHS</button>
+                                <button type="button" id="scan-logout-btn" class="btn-secondary">Reset / Logout</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="scan-actions">
+                        <button type="button" id="start-qr-button" class="btn-primary">Scan QR dengan Kamera</button>
+
+                        <div id="qr-camera-interface" hidden>
+                            <div id="mode_select_cam" class="mode-select">
+                                <button type="button" id="camera_button" aria-haspopup="listbox" aria-expanded="false" aria-controls="camera_list">
+                                    <span id="camera_label">Kamera</span>
+                                </button>
+                                <ul id="camera_list" role="listbox" hidden></ul>
+                            </div>
+
+                            <video id="video" width="480" height="360" playsinline muted></video>
+
+                            <div id="zoom_control" class="zoom-control" hidden>
+                                <label for="zoom_slider">Zoom kamera</label>
+                                <input type="range" id="zoom_slider" min="1" max="4" step="0.1" value="1">
+                            </div>
+
+                            <button type="button" id="stop-qr-button" class="btn-secondary">Tutup Kamera</button>
+                        </div>
+
+                        <label for="qr_image_input" class="sr-only">Pilih gambar kode QR</label>
+                        <input type="file" id="qr_image_input" accept="image/*" hidden>
+                        <button type="button" id="scan-image-button" class="btn-secondary">Scan dari Gambar QR</button>
+                    </div>
+                </section>
+
+                <div id="notify_container" role="status" aria-live="polite"></div>
+            </main>
+
+            <footer class="section site-footer">
+                <p>Password tidak pernah disimpan. Hanya ID_MHS yang disimpan secara lokal di browser Anda.</p>
+            </footer>
         </div>
     </body>
 
