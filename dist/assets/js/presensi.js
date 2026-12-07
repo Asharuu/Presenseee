@@ -86,9 +86,6 @@ function syncSessionUI() {
     const savedIdValue = $("saved-id-value");
     const savedMhsMeta = $("saved-mhs-meta");
     const idMhsInput = $("id_mhs");
-    const scanUnsavedBar = $("scan-unsaved-bar");
-    const scanSavedBar = $("scan-saved-bar");
-    const scanSavedText = $("scan-saved-text");
 
     if (idMhs) {
         sessionEmpty.hidden = true;
@@ -109,11 +106,6 @@ function syncSessionUI() {
             idMhsInput.value = idMhs;
         }
         lastSyncedId = idMhs;
-
-        const matchesSaved = idMhsInput.value.trim() === idMhs;
-        scanUnsavedBar.hidden = matchesSaved;
-        scanSavedBar.hidden = !matchesSaved;
-        scanSavedText.textContent = `Terisi otomatis dari sesi tersimpan (ID_MHS: ${idMhs}).`;
     } else {
         lastSyncedId = "";
         sessionEmpty.hidden = false;
@@ -121,10 +113,6 @@ function syncSessionUI() {
         savedIdValue.textContent = "";
         savedMhsMeta.textContent = "";
         savedMhsMeta.hidden = true;
-
-        scanUnsavedBar.hidden = false;
-        scanSavedBar.hidden = true;
-        scanSavedText.textContent = "";
     }
 }
 
@@ -407,7 +395,7 @@ async function handleLoginSubmit(event) {
         $("id_mhs").value = idMhs;
         syncSessionUI();
 
-        notify(0, `Berhasil: ID_MHS Anda adalah ${idMhs} dan sudah disimpan untuk Menu Scan.`);
+        notify(0, `Berhasil: ID_MHS Anda adalah ${idMhs} dan sudah disimpan untuk tab Scan.`);
     } finally {
         isLoggingIn = false;
         submitBtn.disabled = false;
@@ -441,26 +429,6 @@ async function copyIdMhs() {
     }
 }
 
-function saveManualId() {
-    const idMhsInput = $("id_mhs");
-    const val = idMhsInput.value.trim();
-
-    if (!val) {
-        idMhsInput.focus();
-        return notify(2, "Gagal: Isi ID_MHS terlebih dahulu sebelum menyimpan.");
-    }
-
-    if (!/^\d+$/.test(val)) {
-        idMhsInput.focus();
-        return notify(2, "Gagal: ID_MHS harus berupa angka (contoh: 654321).");
-    }
-
-    saveSession(val, {});
-    idMhsInput.value = val;
-    syncSessionUI();
-    notify(0, `Berhasil: ID_MHS (${val}) disimpan di browser.`);
-}
-
 function handleLogout() {
     clearSession();
     $("id_mhs").value = "";
@@ -472,7 +440,7 @@ function ensureIdMhsBeforeScan() {
     const idMhsInput = $("id_mhs");
     if (!idMhsInput.value.trim()) {
         idMhsInput.focus();
-        notify(2, "Gagal: Isi ID_MHS terlebih dahulu, atau ambil melalui Menu Login.");
+        notify(2, "Gagal: Isi ID_MHS terlebih dahulu, atau ambil melalui tab Login.");
         return false;
     }
     return true;
@@ -612,7 +580,7 @@ async function submitPresensi(rawClassId) {
     const idMhs = $("id_mhs").value.trim();
     if (!idMhs) {
         $("id_mhs").focus();
-        return notify(2, "Gagal: Isi ID_MHS terlebih dahulu, atau ambil melalui Menu Login.");
+        return notify(2, "Gagal: Isi ID_MHS terlebih dahulu, atau ambil melalui tab Login.");
     }
 
     const classId = String(rawClassId || "").trim();
@@ -707,12 +675,6 @@ window.addEventListener("DOMContentLoaded", () => {
     $("copy-id-btn").addEventListener("click", copyIdMhs);
     $("go-scan-btn").addEventListener("click", () => switchTab("scan"));
     $("logout-btn").addEventListener("click", handleLogout);
-
-    $("id_mhs").addEventListener("input", () => syncSessionUI());
-    $("save-manual-id-btn").addEventListener("click", saveManualId);
-    $("go-login-btn").addEventListener("click", () => switchTab("login"));
-    $("scan-copy-id-btn").addEventListener("click", copyIdMhs);
-    $("scan-logout-btn").addEventListener("click", handleLogout);
 
     $("start-qr-button").addEventListener("click", startQR);
     $("stop-qr-button").addEventListener("click", () => {

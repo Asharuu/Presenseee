@@ -63,21 +63,14 @@ input:disabled,
 
 .hero-header h1 {
     font-size: clamp(2.125rem, 6vw, 2.75rem);
-    margin: 0.25rem 0 0.5rem;
-}
-
-.subtitle {
-    margin: 0 auto 0.75rem;
-    color: #333333;
-    font-size: 1rem;
-    line-height: 1.45;
+    margin: 0.25rem 0 0.75rem;
 }
 
 .apollo {
-    width: min(100%, 200px);
+    width: min(100%, 240px);
     height: auto;
     display: block;
-    margin: 0.5rem auto 0;
+    margin: 0 auto;
 }
 
 .menu-tabs {
@@ -109,35 +102,14 @@ input:disabled,
 }
 
 .menu-tabs [role="tab"][aria-selected="false"]:hover:not(:disabled) {
-    background: #f2f2f2;
+    background: #f5f5f5;
     text-decoration: underline;
     text-underline-offset: 3px;
 }
 
-main h2 {
-    font-size: clamp(1.5rem, 4.5vw, 1.875rem);
-    margin: 0 0 0.5rem;
-    text-align: left;
-}
-
-.panel-desc {
-    margin: 0 0 1rem;
-    text-align: left;
-    font-size: 0.9375rem;
-    line-height: 1.5;
-    color: #333333;
-}
-
 .field-group {
     text-align: left;
-    margin-bottom: 0.875rem;
-}
-
-.field-group label {
-    display: block;
-    margin-bottom: 0.3125rem;
-    font-size: 0.9375rem;
-    color: #000000;
+    margin-bottom: 0.625rem;
 }
 
 .field-hint {
@@ -153,7 +125,7 @@ button {
     width: 100%;
     box-sizing: border-box;
     min-height: 2.75rem;
-    padding: 0.5rem 0.75rem;
+    padding: 0 0.625rem;
     margin: 0;
     border-radius: 0;
     border: 1px solid #000000;
@@ -170,26 +142,8 @@ button:focus-visible {
     outline-offset: 2px;
 }
 
-.btn-primary {
-    background: #000000;
-    color: #ffffff;
-    border: 1px solid #000000;
-}
-
-.btn-primary:hover:not(:disabled) {
-    background: #222222;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
-
-.btn-secondary {
-    background: #ffffff;
-    color: #000000;
-    border: 1px solid #000000;
-}
-
-.btn-secondary:hover:not(:disabled) {
-    background: #f2f2f2;
+button:hover:not(:disabled) {
+    background: #f5f5f5;
     text-decoration: underline;
     text-underline-offset: 3px;
 }
@@ -206,16 +160,11 @@ button:disabled {
     text-decoration: none;
 }
 
-.status-card,
-.id-status-bar {
+.status-card {
     border: 1px solid #000000;
     padding: 0.875rem;
     text-align: left;
     margin-top: 1rem;
-}
-
-.id-status-bar {
-    margin-top: 0.75rem;
 }
 
 .status-card-empty {
@@ -247,7 +196,7 @@ button:disabled {
     display: flex;
     flex-direction: column;
     gap: 0.625rem;
-    margin-top: 1rem;
+    margin-top: 0.625rem;
 }
 
 #qr-camera-interface {
@@ -263,7 +212,7 @@ button:disabled {
 .mode-select > button {
     text-align: left;
     min-height: 2.75rem;
-    padding: 0.5rem 2.25rem 0.5rem 0.75rem;
+    padding: 0 2.25rem 0 0.625rem;
 }
 
 .mode-select > button::after {
@@ -298,7 +247,7 @@ button:disabled {
     min-height: 2.75rem;
     display: flex;
     align-items: center;
-    padding: 0.5rem 0.75rem;
+    padding: 0 0.625rem;
     box-sizing: border-box;
     text-align: left;
 }
@@ -401,19 +350,6 @@ button:disabled {
     border-style: solid;
 }
 
-.site-footer {
-    border-top: 1px solid #000000;
-    padding-top: 0.875rem;
-    text-align: left;
-    font-size: 0.875rem;
-    line-height: 1.45;
-    color: #333333;
-}
-
-.site-footer p {
-    margin: 0;
-}
-
 @media (min-width: 769px) {
     .page {
         padding: 2rem 1.5rem 3rem;
@@ -428,7 +364,7 @@ button:disabled {
     }
 
     .apollo {
-        width: min(100%, 160px);
+        width: min(100%, 180px);
     }
 }
 
